@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NJ Civil Asset Forfeiture</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="hero">
+    <p class="eyebrow">NJ CIVIL ASSET FORFEITURE</p>
+    <h1>A closer look at civil asset forfeiture in New Jersey</h1>
+<p class="lead">From statewide totals, to counties, to the smaller municipalities with the highest recorded seizure rates.</p>
+<p class="note">
+  <strong>Background.</strong> The New Jersey Asset Seizure and Forfeiture Reporting Act
+  (NJASFRA, P.L. 2019, c. 304) was passed in 2020. County prosecutors must report asset
+  seizure and forfeiture information from law enforcement agencies in their county to the
+  Attorney General's office every quarter. The law also requires a case tracking system and
+  a searchable public database. This project uses that public data.
+  Source: NJ Office of the Attorney General, Asset Seizure &amp; Forfeiture Dashboard.
+</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="note">
+  This project looks at three things: what was seized statewide, whether items
+  seized in dismissed or acquitted cases have a matching record in the state's
+  Items Returned Dataset, and which smaller municipalities have the highest recorded seizure-case rates.
+</p>
+<p class="note">
+  These are recorded data, not explanations. They can't show why numbers differ
+  between places, or what happened to an item without a matching return record.
+</p>
+    </section>
+
+<section class="chart-section">
+  <h2>New Jersey seized assets overview</h2>
+<p class="chart-description">
+  Values are approximate and based on the recorded value of each seized item.
+</p>
+
+<p id="data-status">Loading data…</p>
+<p id="overview-total"></p>
+<p id="population-status"></p>
+<p id="municipality-population-status"></p>
+
+<div class="overview-grid">
+  <div class="ov-map">
+    <label for="year-slider">Filter overview by seizure year:</label>
+    <input id="year-slider" type="range">
+    <span id="selected-year">All years</span>
+    <button id="all-years" type="button">Show all years</button>
+    <button id="play-map">▶ Play years</button>
+    <svg id="county-map"></svg>
+    <p class="note">Brighter = higher approximate seized value. One fixed scale across single years. 2026 is a partial year.</p>
+  </div>
+  <div class="ov-charts">
+    <svg id="chart" role="img" aria-label="Chart of seized items"></svg>
+
+
+  <h2>Seized value by year</h2>
+<svg id="year-chart" role="img" aria-label="Approximate seized value by year"></svg>
+
+<h2>Seized value by county</h2>
+<svg id="county-chart" role="img" aria-label="Approximate seized value by county"></svg>
+
+<p class="chart-note">
+  Values are approximate and reflect the value recorded for each seized item.
+  “State or Other Agency” is excluded because it is not a county.
+</p>
+
+  </div>
+</div>
+
+
+
+
+<section class="case-analysis">
+  <h2>What happened to seized items in dismissed or acquitted cases?</h2>
+  <p class="note">
+    This section looks at seized items linked to New Jersey cases recorded as
+    dismissed or acquitted. It checks whether each Unique Item ID has a matching
+    record in the available Items Returned Dataset.
+  </p>
+
+  <p id="case-summary"></p>
+
+  <svg id="return-match-chart"
+    role="img"
+    aria-label="Comparison of dismissed or acquitted items with and without a matching return record"
+  ></svg>
+
+ <p>Reminder: “no matching return record” is a data finding. It isn't a finding about what happened to the item.</p>
+  <div class="scrolly" id="case-scrolly">
+  <div class="steps">
+    <div class="step" data-step="0">
+      <p>Each dot is one seized item from a dismissed or acquitted case with no matching return record. That's 386 of 538 unique items (71.7%). The other 152 have a matching return record.</p>
+    </div>
+    <div class="step" data-step="1">
+      <p>Together, these items have a combined approximate value of $2,454,440.</p>
+    </div>
+    <div class="step" data-step="2">
+      <p>Most items are small in value, and the categories vary widely.</p>
+    </div>
+    <div class="step" data-step="3">
+      <p><span id="case-high-count"></span> items are valued at $10,000 or more. They are highlighted here.</p>
+    </div>
+    <div class="step" data-step="4">
+      <p>"No matching return record" means no matching Unique Item ID was found in the returned-items dataset, which identifies seized items that were returned, beginning April 1, 2022. It simply means there is no record of the item being returned. It does not show whether an item was kept, forfeited or never returned. 
+</p>
+    </div>
+  </div>
+  
+  <div class="sticky">
+    <svg id="case-chart"
+      role="img"
+      aria-label="Items in dismissed or acquitted cases with no matching return record"
+    ></svg>
+  </div>
+</div>
+</section>
+
+<section id="pictogram-section">
+  <h2>What was seized and never returned?</h2>
+  <p class="note">
+    One icon = one unique item from a dismissed or acquitted case with no
+    matching return record. Icons show the category, not the actual item.
+    Hover for approximate value. Within each row, the highest-value items come first.
+  </p>
+  <svg id="pictogram"></svg>
+
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="ic-Currency" viewBox="0 0 24 24"><rect x="1.5" y="6" width="21" height="12" rx="1"/><circle cx="12" cy="12" r="3"/><path d="M5 12h.01M19 12h.01"/></symbol>
+    <symbol id="ic-Vehicle" viewBox="0 0 24 24"><path d="M2 16v-4l2-1 2.5-4H16l3.5 4 2.5 1v4z"/><path d="M6.5 11h13M12 7v4"/><circle cx="7" cy="16.5" r="2" fill="#0d0e0b"/><circle cx="17" cy="16.5" r="2" fill="#0d0e0b"/></symbol>
+    <symbol id="ic-Jewelry" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M9.5 7.5 10 2h4l.5 5.5M9.5 16.5 10 22h4l.5-5.5M12 12V9.5M12 12h2"/></symbol>
+    <symbol id="ic-Real-Estate" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5M10 21v-7h4v7"/></symbol>
+    <symbol id="ic-Bank-Account" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6zM5 11v7M9.5 11v7M14.5 11v7M19 11v7M3 21h18"/></symbol>
+    <symbol id="ic-Cryptocurrency" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 7v10M10 7h3.5a2.25 2.25 0 0 1 0 4.5H10m0 0h4a2.25 2.25 0 0 1 0 4.5h-4"/></symbol>
+    <symbol id="ic-Gift-Card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M5 15h5"/></symbol>
+    <symbol id="ic-Boat" viewBox="0 0 24 24"><path d="M3 15h18l-3 5H6zM12 3v12M12 4l7 9h-7"/></symbol>
+    <symbol id="ic-Electronics" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M2 19h20"/></symbol>
+    <symbol id="ic-Computer-Equipment" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M2 19h20"/></symbol>
+    <symbol id="ic-Clothing" viewBox="0 0 24 24"><path d="M8 3 3 7l3 3 2-1v12h8V9l2 1 3-3-5-4q-4 3-8 0z"/></symbol>
+    <symbol id="ic-default" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M5 10h14"/></symbol>
+  </svg>
+</section>
+
+  <section class="county-case-analysis">
+  <h2>Where are these items concentrated?</h2>
+  <p>
+    This ranking shows the combined approximate value of unique items linked to
+    dismissed or acquitted cases with no matching return record, grouped by
+    county.
+  </p>
+
+<p id="case-county-summary"></p>
+
+  <svg 
+  id="case-county-chart"
+    role="img"
+    aria-label="Approximate value of items with no matching return record by county"
+  ></svg>
+
+  <p class="chart-note">
+    “State or Other Agency” is excluded because it is not a New Jersey county.
+  </p>
+</section>
+
+<section class="rate-analysis">
+
+  <section class="transition">
+  <p class="kicker">Part 2</p>
+  <p class="lead">So far, these charts have counted <strong>items</strong> and dollars.</p>
+  <p class="lead">Next, the question changes: how often are seizure <strong>cases</strong> recorded, relative to how many people live in a place?</p>
+  <p class="note">Rates below count distinct Unique Case IDs per 100,000 residents, for 2025 only. They reflect recorded cases in the available data. They are not a measure of crime or of agency conduct.</p>
+</section>
+
+  <h2>Recorded seizure-case rates by county</h2>
+  <p>
+    Rates represent distinct seizure cases per 100,000 residents, using 2025
+    population estimates.
+  </p>
+
+<p id="county-rate-summary"></p>
+
+
+  <svg
+    id="county-rate-chart"
+    role="img"
+    aria-label="Recorded seizure cases per 100,000 residents by county"
+  ></svg>
+
+  <p class="chart-note">
+    Rates reflect recorded cases in the available data and should not be
+    interpreted as a measure of underlying crime or agency conduct.
+  </p>
+</section>
+
+<section class="municipality-rate-analysis">
+  <h2>Small municipalities with high recorded seizure-case rates</h2>
+  <p>
+    This ranking shows distinct recorded seizure cases per 100,000 residents in
+    2025 among municipalities with fewer than 50,000 residents and at least
+    10 recorded cases.
+  </p>
+
+  <p id="municipality-rate-summary"></p>
+
+  <svg
+    id="municipality-rate-chart"
+    role="img"
+    aria-label="Municipalities under 50,000 residents with the highest recorded seizure-case rates in 2025"
+  ></svg>
+
+  <p class="chart-note">
+    Rates use 2025 Census population estimates. They reflect recorded cases in
+    the available data, not underlying crime or agency conduct.
+  </p>
+</section>
+
+<section class="step-section" id="sp-section">
+<h2>South Plainfield: among the highest rates in both years</h2>
+ <p class="note">
+  Distinct seizure cases per 100,000 residents, 2024 vs. 2025. Includes
+  municipalities under 50,000 residents with at least 10 distinct cases in 2025.
+  Atlantic City (376.4 in 2025) is omitted so the other rows are readable. Both
+  years use the <strong>2025</strong> population estimate as the denominator, so
+  the comparison reflects case counts, not population change.
+</p>
+<div class="scrolly">
+  <div class="steps">
+    <div class="step" data-step="0">
+      <p>Each row is a municipality under 50,000 residents with at least 10 recorded seizure cases in 2025.</p>
+    </div>
+    <div class="step" data-step="1">
+      <p>South Plainfield's 2025 rate was 84.4 cases per 100,000 residents, the highest among the municipalities shown.</p>
+    </div>
+    <div class="step" data-step="2">
+      <p>It was also the highest in 2024, at 105.5 per 100,000 residents. The pattern isn't limited to one year.</p>
+    </div>
+    <div class="step" data-step="3">
+      <p>These data can't explain why. Enforcement activity, reporting practices, case attribution, and traffic-stop activity may all contribute.</p>
+    </div>
+  </div>
+  <div class="sticky">
+    <div id="sp-compare"></div>
+  </div>
+</div> 
+  </p>
+</section>
+
+
+</section>
+
+<svg id="chart" role=
+</section>
+
+</section>
+
+
+
+
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="js/nj-counties.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

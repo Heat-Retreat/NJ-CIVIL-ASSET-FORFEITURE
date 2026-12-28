@@ -1,0 +1,308 @@
+:root {
+  --bg: #0d0e0b;
+  --text: #b8b4a0;
+  --muted: #5f6358;
+  --accent: #9ccf7e;   /* faded phosphor green */
+  --grid: #2a3326;
+}
+body { background: var(--bg); color: var(--text); }
+
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+.hero {
+  box-sizing: border-box;
+  min-height: 100vh;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 18vh 32px 80px;
+}
+
+.eyebrow {
+  color: #7a1f2b;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  max-width: 800px;
+  margin: 18px 0;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 1.03;
+}
+
+.subtitle {
+  max-width: 650px;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.scroll-prompt {
+  margin-top: 100px;
+  color: #666;
+}
+
+.intro {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 100px 32px;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.intro h2 {
+  font-size: 2rem;
+}
+
+.placeholder {
+  display: grid;
+  min-height: 70vh;
+  place-items: center;
+  margin: 0;
+  background: #f0f2f4;
+  color: #555;
+}
+
+.chart-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 90px 32px;
+}
+
+.chart-description {
+  color: #555;
+}
+
+#chart {
+  width: 100%;
+  height: 600px;
+  margin-top: 25px;
+  background: #f0f2f4;
+}
+
+#year-slider {
+  width: 220px;
+  margin: 0 8px;
+}
+
+#all-years {
+  padding: 6px 10px;
+  border: 1px solid #3b82a0;
+  background: white;
+  color: #24556b;
+  cursor: pointer;
+}
+
+#all-years:hover {
+  background: #e6f1f5;
+}
+
+#selected-year {
+  font-weight: 600;
+}
+
+body {
+  margin: 0;
+  background: #050505;
+  color: #f3f0e8;
+  font-family: "Courier New", monospace;
+}
+
+.hero,
+.intro,
+.chart-section,
+.transition,
+.case-analysis {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+
+.hero {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: 1px solid #3a3f42;
+}
+
+h1,
+h2 {
+  color: #f3f0e8;
+  letter-spacing: -0.04em;
+}
+
+h1 {
+  max-width: 820px;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 0.95;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+}
+
+p {
+  max-width: 680px;
+  color: #b7bdba;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  color: #9ccf7e;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 28px 0 48px;
+  background: #1b1f21;
+}
+
+#data-status,
+#overview-total,
+#selected-year {
+  color: #9ccf7e;
+  font-weight: bold;
+}
+
+input,
+button {
+  font-family: inherit;
+  margin: 10px 6px 18px 0;
+}
+
+#all-years {
+  border: 1px solid #9ccf7e;
+  background: transparent;
+  color: #9ccf7e;
+  padding: 7px 10px;
+}
+
+#all-years:hover {
+  background: #9ccf7e;
+  color: #111315;
+}
+
+.chart-note {
+  font-size: 0.85rem;
+  color: #8d9691;
+}
+
+svg text {
+  fill: #f3f0e8;
+}
+
+svg .domain,
+svg .tick line {
+  stroke: #65706b;
+}
+
+svg rect {
+  fill: #9ccf7e;
+}
+
+#chart,
+#year-chart,
+#county-chart,
+#case-chart {
+  background: #050505;
+}
+
+#sp-compare svg { background: #000; width: 100%; height: auto; }
+#sp-compare text { font-family: monospace; fill: #9aa; font-size: 12px; }
+#sp-compare .hl text { fill: #9ccf7e; font-weight: bold; }
+.note { color: #9aa; font-family: monospace; max-width: 700px; }
+
+#sp-compare .sp line,
+#sp-compare .sp circle,
+#sp-compare .sp text { transition: stroke .8s, fill .8s; }
+#sp-compare .sp.on line,
+#sp-compare .sp.on circle { stroke: #9ccf7e; }
+#sp-compare .sp.on circle.y25 { fill: #9ccf7e; }
+#sp-compare .sp.on text { fill: #9ccf7e; font-weight: bold; }
+
+.scrolly { display: grid; grid-template-columns: 260px 1fr; gap: 24px; }
+.steps { grid-column: 1; grid-row: 1; }
+.sticky { grid-column: 2; grid-row: 1; position: sticky; top: 8vh; align-self: start; }
+.step { min-height: 70vh; display: flex; align-items: center;
+  font-family: monospace; color: #9aa; opacity: .3; transition: opacity .4s; }
+.step.active { opacity: 1; }
+#sp-compare .row { transition: opacity .6s; }
+#sp-compare .row.dim { opacity: .25; }
+
+#sp-section { max-width: 1300px; }
+.scrolly { grid-template-columns: 230px 1fr; gap: 32px; }
+
+#county-map { background: transparent; }
+
+#county-map { background: transparent; width: 100%; max-width: 450px; height: auto; }
+#county-map path:hover { stroke-opacity: 1; stroke-width: 1.5; }
+#play-map { font-family: monospace; background: transparent; color: #9ccf7e;
+  border: 1px solid #9ccf7e; padding: 4px 10px; cursor: pointer; }
+
+  #case-chart { width: 100%; height: auto; }
+.case-legend { opacity: 0; transition: opacity .5s; }
+.case-legend.on { opacity: 1; }
+
+.scrolly {
+  width: min(1500px, 96vw);
+  margin-left: calc(50% - min(1500px, 96vw) / 2);
+  grid-template-columns: 320px 1fr;
+  gap: 40px;
+}
+.step { font-size: 1.15rem; line-height: 1.6; }
+.sticky svg { width: 100%; max-height: 88vh; }
+
+#pictogram-section {
+  width: min(1100px, 96vw);
+  margin-left: calc(50% - min(1100px, 96vw) / 2);
+}
+#pictogram { width: 100%; height: auto; font-family: monospace; }
+#pictogram .ic:hover use { opacity: 1; stroke: #d6f0c2; }
+
+svg,
+#sp-compare svg,
+#county-map,
+#case-chart,
+#pictogram {
+  background: transparent !important;
+}
+
+.transition {
+  min-height: 70vh;
+  display: flex; flex-direction: column; justify-content: center;
+  width: min(760px, 90vw);
+  margin: 0 auto;
+  padding: 10vh 0;
+  border-top: 1px solid #2a3326;
+  font-family: monospace;
+}
+.transition .kicker { color: #9ccf7e; letter-spacing: .2em; text-transform: uppercase; font-size: .85rem; }
+.transition .lead { font-size: 1.5rem; line-height: 1.5; color: #b8b4a0; margin: 0 0 1rem; }
+.transition .lead strong { color: #9ccf7e; font-weight: normal; }
+.overview-grid {
+  width: min(1500px, 96vw);
+  margin-left: calc(50% - min(1500px, 96vw) / 2);
+  display: grid; grid-template-columns: minmax(320px, .9fr) 1.1fr;
+  gap: 40px; align-items: start;
+}
+.ov-map { position: sticky; top: 3vh; }
+.ov-map #county-map { width: 100%; max-width: 100%; max-height: 68vh; }
+.ov-charts svg { width: 100%; height: auto; }
+
+#case-summary { font-size: 1.4rem; line-height: 1.5; }
+#case-summary .big { color: #9ccf7e; font-weight: bold; }
+
+.case-analysis { padding-top: 10vh; border-top: 1px solid #2a3326; }
+.chart-note { color: #9aa; font-family: monospace; max-width: 700px; }
+#return-match-chart { width: 100%; max-width: 700px; height: auto; font-family: monospace; }
+
